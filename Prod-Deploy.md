@@ -1,5 +1,7 @@
-apt-get install apache2 libapache2-mod-wsgi mysql-server python-dev libmysqlclient-dev
-pip install MySQL-python
+```
+# apt-get install apache2 libapache2-mod-wsgi mysql-server python-dev libmysqlclient-dev
+# pip install MySQL-python
+```
 
 In settings.py, change:
 
