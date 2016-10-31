@@ -1,6 +1,6 @@
 ```
-# apt-get install apache2 libapache2-mod-wsgi mysql-server python-dev libmysqlclient-dev
-# pip install MySQL-python
+# apt-get install apache2 libapache2-mod-wsgi-py3 mysql-server python-dev libmysqlclient-dev
+# pip install mysqlclient
 ```
 
 In settings.py, change:
@@ -22,7 +22,10 @@ In /etc/apache2/sites-enabled/000-default.conf:
 
 ```
 WSGIScriptAlias / /home/<user>/tramcar/tramcar/wsgi.py
-WSGIPythonPath /home/<user>/tramcar/:/home/<user>/tramcar/.venv/lib/python2.7/site-packages/
+# mod_wsgi 3.4 (Ubuntu Trusty)
+# WSGIDaemonProcess tramcar path=/home/<user>/tramcar/:/home/<user>/tramcar/.venv/lib/python3.5/site-packages/
+# mod_wsgi 4.3.0 (Ubuntu Xenial)
+WSGIDaemonProcess tramcar home=/home/<user>/tramcar/ python-path=/home/<user>/tramcar/.venv/lib/python3.5/site-packages/
 
 <VirtualHost *:80>
         # The ServerName directive sets the request scheme, hostname and port that
@@ -53,10 +56,12 @@ WSGIPythonPath /home/<user>/tramcar/:/home/<user>/tramcar/.venv/lib/python2.7/si
         # after it has been globally disabled with "a2disconf".
         #Include conf-available/serve-cgi-bin.conf
 
-        # TODO: Use collecstatic instead
-        Alias /static/ /home/<user>/tramcar/.venv/lib/python2.7/site-packages/django/contrib/admin/static/
+        WSGIProcessGroup tramcar
 
-        <Directory /home/<user>/tramcar/.venv/lib/python2.7/site-packages/django/contrib/admin/static/>
+        # TODO: Use collecstatic instead
+        Alias /static/ /home/<user>/tramcar/.venv/lib/python3.5/site-packages/django/contrib/admin/static/
+
+        <Directory /home/<user>/tramcar/.venv/lib/python3.5/site-packages/django/contrib/admin/static/>
         Require all granted
         </Directory>
 
