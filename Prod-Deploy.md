@@ -1,5 +1,5 @@
 ```
-# apt-get install apache2 libapache2-mod-wsgi-py3 mysql-server python-dev libmysqlclient-dev
+# apt-get install apache2 libapache2-mod-wsgi-py3 mysql-server python3-dev libmysqlclient-dev
 # pip install mysqlclient
 ```
 
@@ -23,7 +23,7 @@ In /etc/apache2/sites-enabled/000-default.conf:
 ```
 WSGIScriptAlias / /home/<user>/tramcar/tramcar/wsgi.py
 # mod_wsgi 3.4 (Ubuntu Trusty)
-# WSGIDaemonProcess tramcar path=/home/<user>/tramcar/:/home/<user>/tramcar/.venv/lib/python3.5/site-packages/
+# WSGIDaemonProcess tramcar path=/home/<user>/tramcar/:/home/<user>/tramcar/.venv/lib/python3.4/site-packages/
 # mod_wsgi 4.3.0 (Ubuntu Xenial)
 WSGIDaemonProcess tramcar home=/home/<user>/tramcar/ python-path=/home/<user>/tramcar/.venv/lib/python3.5/site-packages/
 
