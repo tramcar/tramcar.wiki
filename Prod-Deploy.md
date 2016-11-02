@@ -81,4 +81,4 @@ EMAIL_HOST_USER = '<mailgun_user>'
 EMAIL_HOST_PASSWORD = '<mailgun_password>'
 ```
 
-We highly recommend using a service like [Mailgun](http://www.mailgun.com/) -- the time you save fiddling with SMTP can be better used helping us fix bugs.  :)
+We highly recommend using a service like [Mailgun](http://www.mailgun.com/) -- not having to fiddle with SMTP means you will have more time to help us fix bugs.  :)
