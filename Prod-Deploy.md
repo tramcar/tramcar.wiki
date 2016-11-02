@@ -72,3 +72,13 @@ WSGIDaemonProcess tramcar home=/home/<user>/tramcar/ python-path=/home/<user>/tr
         </Directory>
 </VirtualHost>
 ```
+
+To send e-mails from Tramcar (for example, when jobs are expired), add the following to settings.py:
+
+```
+EMAIL_HOST = 'smtp.mailgun.org'
+EMAIL_HOST_USER = '<mailgun_user>'
+EMAIL_HOST_PASSWORD = '<mailgun_password>'
+```
+
+We highly recommend using a service like [Mailgun](http://www.mailgun.com/) -- the time you save fiddling with SMTP can be better used helping us fix bugs.  :)
