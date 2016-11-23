@@ -41,7 +41,7 @@ $ source .venv/bin/activate
 (.venv) $ python manage.py collectstatic
 ```
 
-The best way to ensure the previous step completed is to log into the admin panel (/admin) and ensure CSS has loaded correctly.
+The best way to ensure the previous step completed is to log into the admin panel (/admin) once everything is up and running and ensure CSS is loaded correctly.
 
 In /etc/apache2/sites-enabled/000-default.conf:
 
