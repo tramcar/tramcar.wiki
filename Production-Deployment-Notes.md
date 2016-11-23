@@ -1,3 +1,7 @@
+These are some rough notes for deploying Tramcar using apache2 and mod_wsgi.  If you run into any problems along the way, please create an [issue](https://github.com/wfhio/tramcar/issues/new) so we can help you figure it out.
+
+First, install the necessary apt and python packages:
+
 ```
 # apt-get install apache2 libapache2-mod-wsgi-py3 mysql-server python3-dev libmysqlclient-dev
 # pip install mysqlclient
