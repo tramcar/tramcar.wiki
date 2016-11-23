@@ -7,7 +7,7 @@ Install the necessary apt and python packages:
 # pip install mysqlclient
 ```
 
-In settings.py, change:
+In tramcar/settings.py, change:
 
 ```
 DEBUG = False
@@ -22,7 +22,7 @@ DATABASES = {
 }
 ```
 
-In settings.py, add the following:
+In tramcar/settings.py, add the following:
 
 ```
 STATIC_ROOT = "/var/www/html/static/"
