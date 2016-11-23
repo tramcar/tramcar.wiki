@@ -1,6 +1,6 @@
-These are some rough notes for deploying Tramcar using apache2 and mod_wsgi.  If you run into any problems along the way, please create an [issue](https://github.com/wfhio/tramcar/issues/new) so we can help you figure it out.
+These are some rough notes for deploying Tramcar using apache2 and mod_wsgi.  If you run into any problems along the way, please create an [issue](https://github.com/wfhio/tramcar/issues/new) so we can help you figure it out. These notes assume you have Tramcar cloned into /home/<user>/tramcar and that you've already installed the python requirements listed in requirements.txt.
 
-First, install the necessary apt and python packages:
+Install the necessary apt and python packages:
 
 ```
 # apt-get install apache2 libapache2-mod-wsgi-py3 mysql-server python3-dev libmysqlclient-dev
@@ -21,6 +21,27 @@ DATABASES = {
     }
 }
 ```
+
+In settings.py, add the following:
+
+```
+STATIC_ROOT = "/var/www/html/static/"
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, "job_board/static/"),
+    os.path.join(BASE_DIR, ".venv/lib/python3.5/site-packages/django/contrib/admin/static/"),
+]
+```
+
+The above assumes that you will be serving static content from /var/www/html/static.  Ensure the directory exists and is writable by the user you run Django's manage.py with.
+
+With that the static files configuration in place, you will now need to do the following to copy the static files for Django and Tramcar to /var/www/html/static:
+
+```
+$ source .venv/bin/activate
+(.venv) $ python manage.py collectstatic
+```
+
+The best way to ensure the previous step completed is to log into the admin panel (/admin) and ensure CSS has loaded correctly.
 
 In /etc/apache2/sites-enabled/000-default.conf:
 
@@ -62,8 +83,7 @@ WSGIDaemonProcess tramcar home=/home/<user>/tramcar/ python-path=/home/<user>/tr
 
         WSGIProcessGroup tramcar
 
-        # TODO: Use collecstatic instead
-        Alias /static/ /home/<user>/tramcar/.venv/lib/python3.5/site-packages/django/contrib/admin/static/
+        Alias /static/ /var/www/html/static
 
         <Directory /home/<user>/tramcar/.venv/lib/python3.5/site-packages/django/contrib/admin/static/>
         Require all granted
