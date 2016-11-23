@@ -1,4 +1,4 @@
-These are some rough notes for deploying Tramcar using Apache2 and mod_wsgi.  If you run into any problems along the way, please create an [issue](https://github.com/wfhio/tramcar/issues/new) so we can help you figure it out. These notes assume you followed the steps outlined in the [README](https://github.com/wfhio/tramcar/README.md).
+These are some rough notes for deploying Tramcar using Apache2 and mod_wsgi.  If you run into any problems along the way, please create an [issue](https://github.com/wfhio/tramcar/issues/new) so we can help you figure it out. These notes assume you followed the steps outlined in the [README](https://github.com/wfhio/tramcar/blob/master/README.md).
 
 Install the necessary apt and python packages:
 
