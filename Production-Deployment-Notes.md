@@ -65,10 +65,6 @@ WSGIDaemonProcess tramcar home=/home/<user>/tramcar/ python-path=/home/<user>/tr
 
         Alias /static/ /var/www/html/static/
 
-        <Directory /home/<user>/tramcar/.venv/lib/python3.5/site-packages/django/contrib/admin/static/>
-        Require all granted
-        </Directory>
-
         <Directory /home/<user>/tramcar/tramcar>
         <Files wsgi.py>
         Require all granted
