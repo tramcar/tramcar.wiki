@@ -38,7 +38,6 @@ The above assumes that you will be serving static content from `/var/www/html/st
 With that the static files configuration in place, you will now need to do the following to copy the static files for the Django admin and Tramcar to `/var/www/html/static`:
 
 ```
-$ source .venv/bin/activate
 (.venv) $ python manage.py collectstatic
 ```
 
