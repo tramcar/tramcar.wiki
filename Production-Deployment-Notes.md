@@ -3,8 +3,9 @@ These are some rough notes for deploying Tramcar using Apache2 and mod_wsgi.  If
 Install the necessary apt and python packages:
 
 ```
-# apt-get install apache2 libapache2-mod-wsgi-py3 mysql-server python3-dev libmysqlclient-dev
-# pip install mysqlclient
+$ sudo apt-get install apache2 libapache2-mod-wsgi-py3 mysql-server python3-dev libmysqlclient-dev
+$ source .venv/bin/activate
+(.venv) $ pip install mysqlclient
 ```
 
 In `tramcar/settings.py`, change:
