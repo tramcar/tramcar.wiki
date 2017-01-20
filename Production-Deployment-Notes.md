@@ -70,6 +70,11 @@ WSGIDaemonProcess tramcar home=/home/<user>/tramcar/ python-path=/home/<user>/tr
         Require all granted
         </Files>
         </Directory>
+
+        # Not required, but locking down /admin is probably a very good idea!
+        #<Location /admin>
+        #Require ip <ip>
+        #</Location>
 </VirtualHost>
 ```
 
